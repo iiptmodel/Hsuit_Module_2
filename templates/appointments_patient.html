@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/appointments.css') }}">
+
+<h1>My Appointments</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="appointment-list">
+    {% for appointment in appointments %}
+        <div class="appointment-card status-{{ appointment.status }}">
+            <h4>Appointment with Dr. {{ appointment.doctor.name }}</h4>
+            <p><strong>Date:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d at %H:%M') }}</p>
+            <p><strong>Status:</strong> <span class="status">{{ appointment.status.title() }}</span></p>
+
+            {% if appointment.notes %}
+                <p><strong>Doctor's Notes:</strong> {{ appointment.notes }}</p>
+            {% endif %}
+
+            {% if appointment.patient_notes %}
+                <p><strong>Your Notes:</strong> {{ appointment.patient_notes }}</p>
+            {% endif %}
+
+            {% if appointment.change_request %}
+                <p><strong>Change Request Sent:</strong> {{ appointment.change_request }}</p>
+            {% endif %}
+
+            <div class="appointment-actions">
+                <a href="{{ url_for('download_appointment_letter', appointment_id=appointment.id) }}" class="btn btn-info btn-sm">Download Letter</a>
+
+                {% if appointment.status == 'pending' %}
+                    <button onclick="handleAppointmentAction({{ appointment.id }}, 'approve')" class="btn btn-success btn-sm">Approve</button>
+                    <button onclick="toggleRejectForm({{ appointment.id }})" class="btn btn-danger btn-sm">Reject</button>
+                    <div id="reject-form-{{ appointment.id }}" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--gray-50); border-radius: 8px; border: 1px solid var(--gray-200);">
+                        <input type="text" id="reject-reason-{{ appointment.id }}" class="form-control" placeholder="Reason for rejection (optional)">
+                        <button onclick="handleAppointmentAction({{ appointment.id }}, 'reject')" class="btn btn-danger btn-sm mt-2">Submit Rejection</button>
+                    </div>
+                {% endif %}
+
+                {% if appointment.status in ['approved', 'scheduled'] %}
+                     <button onclick="toggleChangeForm({{ appointment.id }})" class="btn btn-warning btn-sm">Request Change</button>
+                {% endif %}
+            </div>
+
+            <div id="change-form-{{ appointment.id }}" class="change-request-form">
+                <h5>Request a New Date</h5>
+                <input type="datetime-local" id="new-date-{{ appointment.id }}" class="form-control" required>
+                <input type="text" id="change-reason-{{ appointment.id }}" class="form-control mt-2" placeholder="Reason for change" required>
+                <button onclick="requestChange({{ appointment.id }})" class="btn btn-primary btn-sm mt-2">Submit Request</button>
+            </div>
+        </div>
+    {% else %}
+        <p style="text-align: center; font-style: italic; color: var(--gray-500); padding: 3rem;">You have no appointments.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/appointments.js') }}"></script>
+{% endblock %}

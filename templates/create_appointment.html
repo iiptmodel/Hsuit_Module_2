@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Create Appointment{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">&larr; Back to Patient Details</a>
+    <h1>Create Appointment for {{ patient.name }}</h1>
+
+    <form method="POST" class="appointment-form">
+        <div class="form-group">
+            <label for="appointment_date">Appointment Date & Time:</label>
+            <input type="datetime-local" id="appointment_date" name="appointment_date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Optional notes about the appointment"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create Appointment</button>
+    </form>
+{% endblock %}

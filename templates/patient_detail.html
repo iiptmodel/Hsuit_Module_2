@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Patient: {{ patient.name }}{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('dashboard') }}">&larr; Back to Patient List</a>
+    <h1>Patient Details: {{ patient.name }}</h1>
+    <p><strong>Username:</strong> {{ patient.username }}</p>
+
+    <div class="patient-actions">
+        <a href="{{ url_for('create_appointment', patient_id=patient.id) }}" class="btn btn-primary">Create Appointment</a>
+    </div>
+
+    <hr>
+
+    <h2>Appointments</h2>
+    <div class="appointment-list">
+        {% for appointment in appointments %}
+            <div class="appointment-item">
+                <h4>Appointment on {{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</h4>
+                <p><strong>Status:</strong> {{ appointment.status.title() }}</p>
+                <p><strong>Notes:</strong> {{ appointment.notes or 'No notes' }}</p>
+                <div class="appointment-actions">
+                    <a href="{{ url_for('download_appointment_letter', appointment_id=appointment.id) }}" class="btn btn-secondary">Download Letter</a>
+                    <a href="{{ url_for('edit_appointment', appointment_id=appointment.id) }}" class="btn btn-warning">Edit</a>
+                </div>
+            </div>
+        {% else %}
+            <p>No appointments scheduled for this patient.</p>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <h2>Summaries</h2>
+    <div class="summary-list">
+        {% for summary in summaries %}
+            <div class="summary-item">
+                <h4>Summary from {{ summary.timestamp.strftime('%Y-%m-%d %H:%M') }}</h4>
+                <p><strong>Summary:</strong><br>{{ summary.summary_text }}</p>
+            </div>
+        {% else %}
+            <p>This patient has not generated any summaries.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

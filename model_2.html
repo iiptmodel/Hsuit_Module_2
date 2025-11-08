@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Transcription - Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nav-pill:hover, .nav-pill.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px;
+        }
+
+        .diagram-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .flow-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            min-width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+
+        .flow-box.process {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .flow-box.database {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .flow-arrow {
+            color: #667eea;
+            font-size: 2em;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .uml-diagram {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .class-box {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .class-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .class-body {
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        .class-body div {
+            padding: 5px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .feature-list li strong {
+            color: #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .sequence-diagram {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .actor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .actor-box {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .actor-line {
+            width: 2px;
+            height: 400px;
+            background: #667eea;
+            position: relative;
+        }
+
+        .message {
+            position: absolute;
+            background: white;
+            border: 2px solid #764ba2;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #f5576c;
+        }
+
+        .code-snippet {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dataflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .dataflow-step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+
+        .dataflow-step h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .dataflow-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-pills {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🩺 AI-Powered Medical Transcription System</h1>
+            <p class="subtitle">Comprehensive Technical Documentation</p>
+            <p style="margin-top: 10px; color: #888;">Developer: Tushar Dayma | ISB&M Engineering College</p>
+        </header>
+
+        <div class="nav-pills">
+            <div class="nav-pill active" onclick="showSection('overview')">Project Overview</div>
+            <div class="nav-pill" onclick="showSection('architecture')">System Architecture</div>
+            <div class="nav-pill" onclick="showSection('uml')">UML Diagrams</div>
+            <div class="nav-pill" onclick="showSection('dataflow')">Data Flow</div>
+            <div class="nav-pill" onclick="showSection('database')">Database Design</div>
+            <div class="nav-pill" onclick="showSection('techstack')">Tech Stack</div>
+            <div class="nav-pill" onclick="showSection('features')">Features</div>
+            <div class="nav-pill" onclick="showSection('sequence')">Sequence Diagram</div>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="section active">
+            <h2>📘 Project Overview</h2>
+            
+            <div class="highlight-box">
+                <h3>Mission Statement</h3>
+                <p>To revolutionize doctor-patient interactions by providing an AI-driven platform that automatically transcribes and summarizes patient symptoms, reducing manual note-taking and improving clinical efficiency.</p>
+            </div>
+
+            <h3>Problem Statement</h3>
+            <p>Traditional medical consultations involve extensive manual note-taking, which can lead to:</p>
+            <ul class="feature-list">
+                <li>⏱️ <strong>Time Consumption:</strong> Doctors spend significant time documenting patient symptoms</li>
+                <li>❌ <strong>Information Loss:</strong> Critical details may be missed during manual recording</li>
+                <li>📝 <strong>Inconsistent Documentation:</strong> Varying quality of medical records</li>
+                <li>🔄 <strong>Communication Gaps:</strong> Difficulty in tracking patient history over multiple visits</li>
+            </ul>
+
+            <h3>Solution</h3>
+            <p>An intelligent web application that leverages cutting-edge AI technologies:</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">🎤</div>
+                    <p>Speech-to-Text with Whisper AI</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🤖</div>
+                    <p>LLaMA3 Summarization</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🔒</div>
+                    <p>Secure Role-Based Access</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💾</div>
+                    <p>PostgreSQL Storage</p>
+                </div>
+            </div>
+
+            <h3>Key Capabilities</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🎙️ Voice Recording</h4>
+                    <p>Browser-based audio capture for seamless patient symptom description</p>
+                </div>
+                <div class="tech-card">
+                    <h4>📄 Text Processing</h4>
+                    <p>Manual text input option for flexible data entry</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🧠 AI Transcription</h4>
+                    <p>OpenAI Whisper model for accurate speech recognition</p>
+                </div>
+                <div class="tech-card">
+                    <h4>📊 Intelligent Summarization</h4>
+                    <p>LLaMA3 extracts structured medical information</p>
+                </div>
+                <div class="tech-card">
+                    <h4>👨‍⚕️ Doctor Dashboard</h4>
+                    <p>Centralized view of all patient summaries</p>
+                </div>
+                <div class="tech-card">
+                    <h4>📱 Patient Dashboard</h4>
+                    <p>Personal health record management</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Section -->
+        <div id="architecture" class="section">
+            <h2>🏗️ System Architecture</h2>
+
+            <div class="diagram-container">
+                <h3 style="text-align: center; margin-bottom: 30px;">High-Level System Design</h3>
+                <div class="flow-chart">
+                    <div class="flow-box">👤 Patient/Doctor (Frontend)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">🌐 Web Browser Interface (HTML/CSS/JS)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">⚙️ Flask Application Server (app.py)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div style="display: flex; gap: 30px; justify-content: center;">
+                        <div>
+                            <div class="flow-box process">🎤 Whisper AI<br>(Speech-to-Text)</div>
+                        </div>
+                        <div>
+                            <div class="flow-box process">🤖 Ollama + LLaMA3<br>(Summarization)</div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">💾 PostgreSQL Database<br>(User & Summary Storage)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">📊 Doctor Dashboard<br>(Patient Summary View)</div>
+                </div>
+            </div>
+
+            <h3>Architecture Layers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Components</th>
+                        <th>Responsibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Presentation Layer</strong></td>
+                        <td>HTML Templates, CSS, JavaScript</td>
+                        <td>User interface rendering and interaction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Application Layer</strong></td>
+                        <td>Flask Routes, Flask-Login</td>
+                        <td>Request handling, authentication, session management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Logic Layer</strong></td>
+                        <td>wisper.py, lol.py</td>
+                        <td>AI processing, transcription, summarization logic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Access Layer</strong></td>
+                        <td>SQLAlchemy ORM</td>
+                        <td>Database operations and queries</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Layer</strong></td>
+                        <td>PostgreSQL</td>
+                        <td>Persistent data storage</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Component Interaction Flow</h3>
+            <div class="highlight-box">
+                <ol style="padding-left: 20px;">
+                    <li><strong>User Authentication:</strong> Patient/Doctor logs in via Flask-Login</li>
+                    <li><strong>Session Management:</strong> Flask maintains secure user sessions</li>
+                    <li><strong>Audio Capture:</strong> Browser records audio using MediaRecorder API</li>
+                    <li><strong>Transcription:</strong> Audio sent to /transcribe endpoint → Whisper processes</li>
+                    <li><strong>Summarization:</strong> Transcribed text sent to /summarize → LLaMA3 generates summary</li>
+                    <li><strong>Storage:</strong> Summary and transcription saved to PostgreSQL</li>
+                    <li><strong>Retrieval:</strong> Doctors query patient summaries via dashboard</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- UML Diagrams Section -->
+        <div id="uml" class="section">
+            <h2>📐 UML Diagrams</h2>
+
+            <h3>Class Diagram</h3>
+            <div class="uml-diagram">
+                <div class="class-box">
+                    <div class="class-header">User</div>
+                    <div class="class-body">
+                        <div><strong>Attributes:</strong></div>
+                        <div>- id: Integer (PK)</div>
+                        <div>- name: String</div>
+                        <div>- username: String (Unique)</div>
+                        <div>- password_hash: String</div>
+                        <div>- role: String (patient/doctor)</div>
+                        <div style="margin-top: 10px;"><strong>Methods:</strong></div>
+                        <div>+ set_password(password: String)</div>
+                        <div>+ check_password(password: String): Boolean</div>
+                        <div>+ is_doctor(): Boolean</div>
+                        <div>+ is_patient(): Boolean</div>
+                    </div>
+                </div>
+
+                <div class="class-box">
+                    <div class="class-header">Summary</div>
+                    <div class="class-body">
+                        <div><strong>Attributes:</strong></div>
+                        <div>- id: Integer (PK)</div>
+                        <div>- timestamp: DateTime</div>
+                        <div>- transcription: Text</div>
+                        <div>- summary_text: Text</div>
+                        <div>- patient_id: Integer (FK → User.id)</div>
+                        <div style="margin-top: 10px;"><strong>Methods:</strong></div>
+                        <div>+ create_summary(transcription, summary, patient_id)</div>
+                        <div>+ get_patient_summaries(patient_id): List[Summary]</div>
+                        <div>+ get_all_summaries(): List[Summary]</div>
+                    </div>
+                </div>
+
+                <div class="class-box">
+                    <div class="class-header">FlaskApp</div>
+                    <div class="class-body">
+                        <div><strong>Routes:</strong></div>
+                        <div>+ /: index()</div>
+                        <div>+ /login: login()</div>
+                        <div>+ /register: register()</div>
+                        <div>+ /dashboard: dashboard()</div>
+                        <div>+ /transcribe: transcribe_audio()</div>
+                        <div>+ /summarize: summarize_text()</div>
+                        <div>+ /logout: logout()</div>
+                        <div>+ /patient/&lt;id&gt;: patient_detail()</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Use Case Diagram</h3>
+            <div class="diagram-container">
+                <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 30px; align-items: start;">
+                    <div>
+                        <div class="flow-box">👤 Patient</div>
+                    </div>
+                    <div>
+                        <ul class="feature-list">
+                            <li>Register Account</li>
+                            <li>Login to System</li>
+                            <li>Record Symptoms (Voice)</li>
+                            <li>Upload Text Symptoms</li>
+                            <li>View Personal Summaries</li>
+                            <li>Manage Profile</li>
+                        </ul>
+                    </div>
+                    <div></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 30px; align-items: start; margin-top: 30px;">
+                    <div></div>
+                    <div>
+                        <ul class="feature-list">
+                            <li>Register Account</li>
+                            <li>Login to System</li>
+                            <li>View All Patients</li>
+                            <li>Access Patient Summaries</li>
+                            <li>Review Transcriptions</li>
+                            <li>Track Patient History</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="flow-box">👨‍⚕️ Doctor</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Component Diagram</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🎨 Frontend Components</h4>
+                    <ul style="margin-top: 10px; list-style: none;">
+                        <li>→ base.html</li>
+                        <li>→ login.html</li>
+                        <li>→ register.html</li>
+                        <li>→ dashboard_patient.html</li>
+                        <li>→ dashboard_doctor.html</li>
+                        <li>→ patient_detail.html</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>⚙️ Backend Components</h4>
+                    <ul style="margin-top: 10px; list-style: none;">
+                        <li>→ app.py (Main App)</li>
+                        <li>→ wisper.py (Transcription)</li>
+                        <li>→ lol.py (Summarization)</li>
+                        <li>→ Flask-Login</li>
+                        <li>→ SQLAlchemy ORM</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>🗄️ Data Components</h4>
+                    <ul style="margin-top: 10px; list-style: none;">
+                        <li>→ PostgreSQL Server</li>
+                        <li>→ User Table</li>
+                        <li>→ Summary Table</li>
+                        <li>→ Session Store</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Flow Section -->
+        <div id="dataflow" class="section">
+            <h2>🔄 Data Flow Architecture</h2>
+
+            <h3>Patient Workflow - Voice Recording to Summary</h3>
+            <div class="dataflow-grid">
+                <div class="dataflow-step">
+                    <h4>Step 1: Input</h4>
+                    <p>Patient records symptoms via browser microphone or uploads text</p>
+                </div>
+                <div class="dataflow-step">
+                    <h4>Step 2: Transmission</h4>
+                    <p>Audio/text data sent to Flask backend via AJAX/POST request</p>
+                </div>
+                <div class="dataflow-step">
+                    <h4>Step 3: Transcription</h4>
+                    <p>Whisper AI converts audio to text format</p>
+                </div>
+                <div class="dataflow-step">
+                    <h4>Step 4: Processing</h4>
+                    <p>Transcribed text validated and prepared for summarization</p>
+                </div>
+                <div class="dataflow-step">
+                    <h4>Step 5: Summarization</h4>
+                    <p>LLaMA3 extracts structured medical information</p>
+                </div>
+                <div class="dataflow-step">
+                    <h4>Step 6: Storage</h4>
+                    <p>Summary + transcription saved to PostgreSQL with patient ID</p>
+                </div>
+            </div>
+
+            <h3>Detailed Data Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="flow-chart">
+                    <div class="flow-box">🎤 Audio Input (Browser MediaRecorder API)</div>
+                    <div class="flow-arrow">↓ Audio Blob</div>
+                    <div class="flow-box process">POST /transcribe (Flask Route)</div>
+                    <div class="flow-arrow">↓ Audio File</div>
+                    <div class="flow-box process">Whisper Model (wisper.py)<br>Speech Recognition</div>
+                    <div class="flow-arrow">↓ Plain Text</div>
+                    <div class="flow-box">Text Transcription Result</div>
+                    <div class="flow-arrow">↓ JSON Response</div>
+                    <div class="flow-box process">POST /summarize (Flask Route)</div>
+                    <div class="flow-arrow">↓ Text Transcription</div>
+                    <div class="flow-box process">Ollama + LLaMA3 (lol.py)<br>Medical Summarization</div>
+                    <div class="flow-arrow">↓ Structured Summary</div>
+                    <div class="flow-box database">SQLAlchemy ORM<br>Summary.create()</div>
+                    <div class="flow-arrow">↓ SQL INSERT</div>
+                    <div class="flow-box database">PostgreSQL Database<br>Summary Table</div>
+                    <div class="flow-arrow">↓ Success Response</div>
+                    <div class="flow-box">Patient Dashboard Updated</div>
+                </div>
+            </div>
+
+            <h3>Doctor Access Flow</h3>
+            <div class="diagram-container">
+                <div class="flow-chart">
+                    <div class="flow-box">👨‍⚕️ Doctor Login</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">GET /dashboard (Flask Route)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">Query All Patients<br>User.query.filter_by(role='patient')</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Doctor Dashboard (Patient List)</div>
+                    <div class="flow-arrow">↓ Click Patient</div>
+                    <div class="flow-box">GET /patient/&lt;id&gt;</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">Query Patient Summaries<br>Summary.query.filter_by(patient_id=id)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Patient Detail View<br>(All Transcriptions & Summaries)</div>
+                </div>
+            </div>
+
+            <h3>Data Transformation Pipeline</h3>
+            <div class="highlight-box">
+                <h4>Input → Output Transformation</h4>
+                <div class="code-snippet">
+Raw Audio (.wav/.mp3)
+    ↓ [Whisper AI]
+Plain Text Transcription
+    ↓ [Text Cleaning & Validation]
+Cleaned Text Input
+    ↓ [Ollama API + LLaMA3 Prompt Engineering]
+Structured Medical Summary:
+    • Main Symptoms
+    • Duration & Onset
+    • Symptom Details
+    • Medical History
+    • Other Context
+    • AI Disclaimer
+                </div>
+            </div>
+        </div>
+
+        <!-- Database Section -->
+        <div id="database" class="section">
+            <h2>🗄️ Database Design</h2>
+
+            <h3>Entity-Relationship Diagram</h3>
+            <div class="diagram-container">
+                <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px;">
+                    <div class="uml-diagram" style="flex: 1; min-width: 300px;">
+                        <div class="class-box">
+                            <div class="class-header">User Entity</div>
+                            <div class="class-body">
+                                <div><strong>PK:</strong> id</div>
+                                <div>name</div>
+                                <div>username (UNIQUE)</div>
+                                <div>password_hash</div>
+                                <div>role (patient/doctor)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size: 2em; color: #667eea;">⟷<br>1:N</div>
+                    <div class="uml-diagram" style="flex: 1; min-width: 300px;">
+                        <div class="class-box">
+                            <div class="class-header">Summary Entity</div>
+                            <div class="class-body">
+                                <div><strong>PK:</strong> id</div>
+                                <div><strong>FK:</strong> patient_id → User.id</div>
+                                <div>timestamp</div>
+                                <div>transcription (TEXT)</div>
+                                <div>summary_text (TEXT)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px; color: #764ba2; font-weight: bold;">
+                    One User (Patient) can have Many Summaries
+                </div>
+            </div>
+
+            <h3>Database Schema</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Table</th>
+                        <th>Column</th>
+                        <th>Type</th>
+                        <th>Constraints</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="5"><strong>User</strong></td>
+                        <td>id</td>
+                        <td>INTEGER</td>
+                        <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                        <td>Unique user identifier</td>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>VARCHAR(100)</td>
+                        <td>NOT NULL</td>
+                        <td>Full name of user</td>
+                    </tr>
+                    <tr>
+                        <td>username</td>
+                        <td>VARCHAR(50)</td>
+                        <td>UNIQUE, NOT NULL</td>
+                        <td>Login username</td>
+                    </tr>
+                    <tr>
+                        <td>password_hash</td>
+                        <td>VARCHAR(255)</td>
+                        <td>NOT NULL</td>
+                        <td>Hashed password (Werkzeug)</td>
+                    </tr>
+                    <tr>
+                        <td>role</td>
+                        <td>VARCHAR(20)</td>
+                        <td>NOT NULL, CHECK IN ('patient', 'doctor')</td>
+                        <td>User role designation</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="5"><strong>Summary</strong></td>
+                        <td>id</td>
+                        <td>INTEGER</td>
+                        <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                        <td>Unique summary identifier</td>
+                    </tr>
+                    <tr>
+                        <td>timestamp</td>
+                        <td>TIMESTAMP</td>
+                        <td>DEFAULT CURRENT_TIMESTAMP</td>
+                        <td>Creation time</td>
+                    </tr>
+                    <tr>
+                        <td>transcription</td>
+                        <td>TEXT</td>
+                        <td>NOT NULL</td>
+                        <td>Raw transcribed text from Whisper</td>
+                    </tr>
+                    <tr>
+                        <td>summary_text</td>
+                        <td>TEXT</td>
+                        <td>NOT NULL</td>
+                        <td>AI-generated structured summary</td>
+                    </tr>
+                    <tr>
+                        <td>patient_id</td>
+                        <td>INTEGER</td>
+                        <td>FOREIGN KEY → User(id), NOT NULL</td>
+                        <td>Reference to patient</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Database Relationships</h3>
+            <div class="highlight-box">
+                <ul style="padding-left: 20px;">
+                    <li><strong>One-to-Many:</strong> One Patient (User) → Many Summaries</li>
+                    <li><strong>Referential Integrity:</strong> patient_id in Summary must exist in User.id</li>
+                    <li><strong>Cascade Delete:</strong> Deleting a user removes all associated summaries</li>
+                    <li><strong>Index Strategy:</strong> Indexed on patient_id for fast query performance</li>
+                </ul>
+            </div>
+
+            <h3>SQL Schema Definition</h3>
+            <div class="code-snippet">
+CREATE TABLE "user" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('patient', 'doctor'))
+);
+
+CREATE TABLE summary (
+    id SERIAL PRIMARY KEY,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    transcription TEXT NOT NULL,
+    summary_text TEXT NOT NULL,
+    patient_id INTEGER NOT NULL,
+    FOREIGN KEY (patient_id) REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_patient_summaries ON summary(patient_id);
+CREATE INDEX idx_user_role ON "user"(role);
+            </div>
+
+            <h3>Database Operations</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Create Operations</h4>
+                    <p>• User Registration<br>• Summary Creation<br>• Session Management</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Read Operations</h4>
+                    <p>• User Authentication<br>• Fetch Patient Summaries<br>• List All Patients</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Update Operations</h4>
+                    <p>• Profile Updates<br>• Password Changes<br>• Summary Edits</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Delete Operations</h4>
+                    <p>• User Account Deletion<br>• Summary Removal<br>• Session Cleanup</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack Section -->
+        <div id="techstack" class="section">
+            <h2>💻 Technology Stack</h2>
+
+            <h3>Complete Technical Ecosystem</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🐍 Backend Framework</h4>
+                    <p><strong>Flask 2.x</strong></p>
+                    <p>Lightweight Python web framework for rapid development and RESTful APIs</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🗄️ Database</h4>
+                    <p><strong>PostgreSQL</strong></p>
+                    <p>Advanced relational database with ACID compliance and complex query support</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔐 Authentication</h4>
+                    <p><strong>Flask-Login</strong></p>
+                    <p>User session management and role-based access control</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🗺️ ORM</h4>
+                    <p><strong>SQLAlchemy</strong></p>
+                    <p>Python SQL toolkit for database abstraction and object-relational mapping</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🎤 Speech Recognition</h4>
+                    <p><strong>OpenAI Whisper</strong></p>
+                    <p>State-of-the-art automatic speech recognition (ASR) model</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🤖 LLM Summarization</h4>
+                    <p><strong>LLaMA3 via Ollama</strong></p>
+                    <p>Local large language model for medical text summarization</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🎨 Frontend</h4>
+                    <p><strong>HTML5, CSS3, JavaScript</strong></p>
+                    <p>Modern web technologies with responsive design</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔒 Security</h4>
+                    <p><strong>Werkzeug Security</strong></p>
+                    <p>Password hashing with PBKDF2 algorithm</p>
+                </div>
+            </div>
+
+            <h3>Technology Justification</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                        <th>Benefits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Flask</strong></td>
+                        <td>Web Framework</td>
+                        <td>Lightweight, flexible, extensive ecosystem, easy routing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PostgreSQL</strong></td>
+                        <td>Database</td>
+                        <td>ACID compliance, complex queries, scalability, reliability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Whisper</strong></td>
+                        <td>Audio Transcription</td>
+                        <td>Multi-language support, high accuracy, robust to noise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LLaMA3</strong></td>
+                        <td>Text Summarization</td>
+                        <td>Local deployment, privacy-focused, context understanding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SQLAlchemy</strong></td>
+                        <td>ORM</td>
+                        <td>Database abstraction, query building, relationship management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flask-Login</strong></td>
+                        <td>Authentication</td>
+                        <td>Session management, user loading, login tracking</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Dependencies & Libraries</h3>
+            <div class="code-snippet">
+# Core Framework
+Flask==2.3.0
+Flask-SQLAlchemy==3.0.5
+Flask-Login==0.6.2
+
+# Database
+psycopg2-binary==2.9.6
+SQLAlchemy==2.0.19
+
+# AI Models
+openai-whisper==20230314
+torch==2.0.1
+transformers==4.30.2
+
+# Ollama Integration
+ollama==0.1.0
+requests==2.31.0
+
+# Security
+Werkzeug==2.3.6
+
+# Utilities
+python-dotenv==1.0.0
+            </div>
+
+            <h3>Development Environment</h3>
+            <div class="highlight-box">
+                <h4>System Requirements</h4>
+                <ul style="padding-left: 20px;">
+                    <li>🐍 <strong>Python:</strong> 3.9 or above</li>
+                    <li>💾 <strong>RAM:</strong> Minimum 8GB (16GB recommended for AI models)</li>
+                    <li>💿 <strong>Storage:</strong> 10GB free space for models</li>
+                    <li>🖥️ <strong>OS:</strong> Windows, macOS, or Linux</li>
+                    <li>🌐 <strong>Browser:</strong> Chrome, Firefox, Edge (MediaRecorder API support)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div id="features" class="section">
+            <h2>✨ Features & Capabilities</h2>
+
+            <h3>Patient Features</h3>
+            <ul class="feature-list">
+                <li>🎙️ <strong>Voice Recording:</strong> Browser-based audio capture using MediaRecorder API with real-time waveform visualization</li>
+                <li>📝 <strong>Text Input:</strong> Manual symptom description entry for users who prefer typing</li>
+                <li>🔊 <strong>Audio Upload:</strong> Support for pre-recorded audio files (.wav, .mp3, .m4a)</li>
+                <li>📊 <strong>Personal Dashboard:</strong> View all past transcriptions and summaries in chronological order</li>
+                <li>🔍 <strong>Search & Filter:</strong> Find specific symptoms or visits by date/keyword</li>
+                <li>📱 <strong>Responsive Design:</strong> Access from desktop, tablet, or mobile devices</li>
+                <li>🔐 <strong>Privacy Protection:</strong> All data encrypted and role-based access controlled</li>
+            </ul>
+
+            <h3>Doctor Features</h3>
+            <ul class="feature-list">
+                <li>👥 <strong>Patient Directory:</strong> Comprehensive list of all registered patients</li>
+                <li>📋 <strong>Patient History:</strong> Access complete medical summary history for each patient</li>
+                <li>📄 <strong>Detailed Summaries:</strong> View both raw transcription and structured AI summary</li>
+                <li>⏱️ <strong>Timestamp Tracking:</strong> See when each symptom description was recorded</li>
+                <li>🔄 <strong>Multi-Visit Tracking:</strong> Track patient symptoms across multiple visits</li>
+                <li>📊 <strong>Quick Overview:</strong> Dashboard with patient statistics and recent activity</li>
+            </ul>
+
+            <h3>AI Processing Features</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🎤 Whisper AI Capabilities</h4>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>✓ Multi-language support</li>
+                        <li>✓ Noise robustness</li>
+                        <li>✓ Speaker diarization</li>
+                        <li>✓ Punctuation restoration</li>
+                        <li>✓ Medical terminology recognition</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>🤖 LLaMA3 Summarization</h4>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>✓ Structured output format</li>
+                        <li>✓ Medical context understanding</li>
+                        <li>✓ Symptom extraction</li>
+                        <li>✓ Timeline identification</li>
+                        <li>✓ History correlation</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h4>📊 Summary Structure</h4>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>→ Main Symptoms</li>
+                        <li>→ Duration & Onset</li>
+                        <li>→ Symptom Details</li>
+                        <li>→ Medical History</li>
+                        <li>→ Other Context</li>
+                        <li>→ AI Disclaimer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Security Features</h3>
+            <div class="highlight-box">
+                <h4>🔐 Security Measures Implemented</h4>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Password Hashing:</strong> PBKDF2 algorithm with salt for secure password storage</li>
+                    <li><strong>Session Management:</strong> Flask-Login secure session handling with timeout</li>
+                    <li><strong>Role-Based Access:</strong> Strict separation between patient and doctor privileges</li>
+                    <li><strong>SQL Injection Prevention:</strong> SQLAlchemy ORM parameterized queries</li>
+                    <li><strong>CSRF Protection:</strong> Token-based form validation</li>
+                    <li><strong>Data Privacy:</strong> Local AI processing (no data sent to external APIs)</li>
+                    <li><strong>HTTPS Ready:</strong> TLS/SSL support for production deployment</li>
+                </ul>
+            </div>
+
+            <h3>Example Output Format</h3>
+            <div class="code-snippet">
+=== PATIENT INPUT ===
+"I've been experiencing severe headaches for the past week, 
+accompanied by nausea and sensitivity to light. The pain is 
+mostly on the right side of my head. I have a history of 
+migraines, but this feels different and more intense."
+
+=== AI-GENERATED SUMMARY ===
+
+### Main Symptoms
+- Severe headaches
+- Nausea
+- Photophobia (sensitivity to light)
+- Unilateral pain (right side)
+
+### Duration and Onset
+- Symptoms started approximately one week ago
+- Ongoing and persistent
+
+### Symptom Details
+- Pain localized primarily to right side of head
+- Intensity described as more severe than usual
+- Associated with nausea and light sensitivity
+
+### Reported Medical History
+- History of migraines
+- Patient notes current episode differs from typical migraine presentation
+
+### Other Context
+- Patient expresses concern about intensity compared to previous episodes
+
+***Disclaimer: This is an AI-generated summary based on patient-reported 
+symptoms and is not a medical diagnosis. Please consult with a healthcare 
+professional for proper evaluation and treatment.***
+            </div>
+        </div>
+
+        <!-- Sequence Diagram Section -->
+        <div id="sequence" class="section">
+            <h2>🔄 Sequence Diagrams</h2>
+
+            <h3>Patient Registration & Login Flow</h3>
+            <div class="diagram-container">
+                <div class="flow-chart">
+                    <div class="flow-box">Patient clicks "Register"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Fills form (name, username, password, role)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">POST /register</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">Flask validates input</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">Check if username exists</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div class="flow-box" style="background: linear-gradient(135deg, #f5576c, #ff6b6b);">Username exists → Error</div>
+                        </div>
+                        <div>
+                            <div class="flow-box" style="background: linear-gradient(135deg, #56ab2f, #a8e063);">Username available → Continue</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-box process">Hash password (Werkzeug)</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-box database">Save to User table</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-box" style="background: linear-gradient(135deg, #56ab2f, #a8e063);">Redirect to /login</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Audio Transcription & Summarization Flow</h3>
+            <div class="diagram-container">
+                <div class="flow-chart">
+                    <div class="flow-box">Patient clicks "Record"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">MediaRecorder API starts capturing</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Patient speaks symptoms</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Patient clicks "Stop"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">Audio Blob created</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">FormData with audio sent via AJAX</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">POST /transcribe</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">Save audio to temp file</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">wisper.py → Whisper model loads</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">Whisper processes audio → Text</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Return JSON {transcription: "text"}</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Display transcription to patient</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Patient clicks "Summarize"</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">POST /summarize {text: transcription}</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">lol.py → Ollama API call</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">LLaMA3 generates structured summary</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">Save to Summary table<br>(transcription + summary + patient_id)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box" style="background: linear-gradient(135deg, #56ab2f, #a8e063);">Return summary to frontend</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Display summary to patient</div>
+                </div>
+            </div>
+
+            <h3>Doctor Viewing Patient Summary Flow</h3>
+            <div class="diagram-container">
+                <div class="flow-chart">
+                    <div class="flow-box">Doctor logs in</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">GET /dashboard</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">Query: SELECT * FROM user WHERE role='patient'</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Display patient list</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Doctor clicks patient name</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box process">GET /patient/&lt;patient_id&gt;</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box database">Query: SELECT * FROM summary WHERE patient_id=&lt;id&gt;<br>ORDER BY timestamp DESC</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Render patient_detail.html</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box">Display all summaries with timestamps</div>
+                </div>
+            </div>
+
+            <h3>Error Handling Flow</h3>
+            <div class="highlight-box">
+                <h4>System Error Handling Mechanisms</h4>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Audio Processing Errors:</strong> Fallback to text input if microphone access denied</li>
+                    <li><strong>Transcription Failures:</strong> Retry mechanism with exponential backoff</li>
+                    <li><strong>Summarization Errors:</strong> Return transcription only with error message</li>
+                    <li><strong>Database Errors:</strong> Transaction rollback and user notification</li>
+                    <li><strong>Authentication Failures:</strong> Rate limiting and account lockout after failed attempts</li>
+                    <li><strong>API Timeouts:</strong> 30-second timeout with graceful degradation</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <h3 style="color: #667eea; margin-bottom: 15px;">🎓 Project Information</h3>
+            <p><strong>Developer:</strong> Tushar Dayma</p>
+            <p><strong>Institution:</strong> ISB&M Engineering College</p>
+            <p><strong>Program:</strong> Infosys Springboard Internship</p>
+            <p><strong>Focus:</strong> AI & Machine Learning in Healthcare</p>
+            <p style="margin-top: 20px; color: #888; font-size: 0.9em;">
+                This technical documentation provides comprehensive insights into the 
+                AI-Powered Medical Transcription & Summary Assistant system architecture, 
+                data flow, and implementation details.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all pills
+            const pills = document.querySelectorAll('.nav-pill');
+            pills.forEach(pill => pill.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked pill
+            event.target.classList.add('active');
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

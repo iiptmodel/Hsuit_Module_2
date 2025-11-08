@@ -1,0 +1,61 @@
+.appointment-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid var(--gray-200);
+    border-left: 5px solid var(--primary-blue);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+.appointment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+.appointment-card h4 {
+    margin-top: 0;
+    color: var(--primary-blue);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.appointment-card .status {
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.status-pending { background: var(--warning); color: #92400e; }
+.status-approved { background: var(--success); color: #065f46; }
+.status-scheduled { background: var(--info); color: #1e40af; }
+.status-rejected { background: var(--danger); color: #991b1b; }
+.status-completed { background: var(--gray-400); color: var(--gray-900); }
+.status-cancelled { background: var(--gray-500); color: white; }
+.appointment-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.change-request-form { display: none; margin-top: 1.5rem; padding: 1rem; background: var(--gray-50); border-radius: 12px; border: 1px solid var(--gray-200); }
+.change-request-form h5 { margin: 0 0 1rem 0; color: var(--primary-blue); font-weight: 600; }
+.form-control { width: 100%; padding: 0.8rem; border: 2px solid var(--gray-200); border-radius: 8px; font-size: 1rem; transition: all var(--transition-base); }
+.form-control:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+.btn { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all var(--transition-base); border: none; text-decoration: none; display: inline-block; text-align: center; }
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.9rem; }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #059669; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { background: #dc2626; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-warning { background: var(--warning); color: #92400e; }
+.btn-warning:hover { background: #d97706; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-info { background: var(--info); color: white; }
+.btn-info:hover { background: #2563eb; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-primary { background: var(--primary-gradient); color: white; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-xl), var(--shadow-glow); }
+.mt-2 { margin-top: 0.5rem; }
+.appointment-list { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+@media (max-width: 768px) {
+    .appointment-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+    .appointment-actions { flex-direction: column; }
+    .btn { width: 100%; margin-bottom: 0.5rem; }
+}

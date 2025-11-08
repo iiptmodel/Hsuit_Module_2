@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="patient-dashboard-layout">
+
+    <div class="chat-history-sidebar">
+        <h3>Chat History</h3>
+        <a href="{{ url_for('dashboard') }}" class="btn new-chat-btn" id="newChatBtn">
+            + Start New Chat
+        </a>
+        <div class="session-list">
+            {% if not sessions %}
+                <p class="no-sessions">Your chat history is empty. Start a new chat to see it here.</p>
+            {% endif %}
+            {% for session in sessions %}
+                <div class="session-item {% if session.session_id == current_session_id %}active{% endif %}">
+                    <a href="{{ url_for('chat_session', session_id=session.session_id) }}" class="session-link">
+                        Chat from {{ session.last_message_time.strftime('%Y-%m-%d %H:%M') }}
+                    </a>
+                    <form action="{{ url_for('delete_session', session_id=session.session_id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this entire session?');">
+                        <button type="submit" class="delete-session-btn">×</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="chat-main-area">
+        <h1>Welcome, {{ current_user.name }}!</h1>
+
+        <div class="appointments-section">
+            <h2>Your Appointments</h2>
+            <div class="appointments-list">
+                {% for appointment in current_user.appointments_as_patient %}
+                    <div class="appointment-item">
+                        <h4>Appointment with Dr. {{ appointment.doctor.name }}</h4>
+                        <p><strong>Date:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                        <p><strong>Status:</strong> {{ appointment.status.title() }}</p>
+                        <p><strong>Notes:</strong> {{ appointment.notes or 'No notes' }}</p>
+                        <div class="appointment-actions">
+                            <a href="{{ url_for('download_appointment_letter', appointment_id=appointment.id) }}" class="btn btn-secondary">Download Letter</a>
+                            <button class="btn btn-warning request-change-btn" data-appointment-id="{{ appointment.id }}">Request Change</button>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>You have no upcoming appointments.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Health Assistant Chat</h2>
+                <p>Describe your symptoms or record audio for a summary.</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                {% for summary in summaries %}
+                    <div class="message-pair" data-summary-id="{{ summary.id }}">
+                        <div class="message user-message">
+                            <div class="message-content">
+                                <strong>You:</strong> {{ summary.transcription }}
+                            </div>
+                            <div class="message-time">{{ summary.timestamp.strftime('%H:%M') }}</div>
+                        </div>
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <strong>AI Summary:</strong>
+                                <pre class="summary-pre">{{ summary.summary_text | safe }}</pre>
+                            </div>
+                            <div class="message-time">{{ summary.timestamp.strftime('%H:%M') }}</div>
+                            <button class="delete-btn">×</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="chat-input">
+                <textarea id="chatInput" placeholder="Type your symptoms here..." rows="3"></textarea>
+                <div class="input-controls">
+                    <button id="sendTextBtn" class="btn">Send</button>
+                    <button id="recordAudioBtn" class="btn btn-secondary">
+                        <span id="recordIcon">🎤</span> Record
+                    </button>
+                    <button id="stopRecordBtn" class="btn btn-danger" disabled>Stop</button>
+                </div>
+                <div class="file-upload">
+                    <label for="docFileUpload" class="btn btn-secondary">
+                        📎 Upload File
+                        <input type="file" id="docFileUpload" accept=".txt,.pdf,.doc,.docx" style="display: none;">
+                    </label>
+                    <span id="file-upload-status"></span>
+                </div>
+            </div>
+            
+            <div class="status" id="status">Ready to chat.</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        // This global var will be picked up by the script
+        var CURRENT_SESSION_ID = "{{ current_session_id or 'null' }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard_patient.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{ current_user.name }}!</h1>
+
+    <h2>Your Appointments</h2>
+    <div class="appointments-list">
+        {% for appointment in appointments %}
+            <div class="appointment-item">
+                <h4>Appointment with {{ appointment.patient.name }}</h4>
+                <p><strong>Date:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p><strong>Status:</strong> {{ appointment.status.title() }}</p>
+                <p><strong>Notes:</strong> {{ appointment.notes or 'No notes' }}</p>
+                <div class="appointment-actions">
+                    <a href="{{ url_for('download_appointment_letter', appointment_id=appointment.id) }}" class="btn btn-secondary">Download Letter</a>
+                    <a href="{{ url_for('patient_detail', patient_id=appointment.patient_id) }}" class="btn btn-primary">View Patient</a>
+                </div>
+            </div>
+        {% else %}
+            <p>You have no appointments scheduled.</p>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <h2>Your Patients</h2>
+    <div class="summary-list">
+        {% if patients %}
+            {% for patient in patients %}
+                <div class="summary-item">
+                    <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">
+                        <h4>{{ patient.name }}</h4>
+                        <p><strong>Username:</strong> {{ patient.username }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You have no patients registered yet.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}
+
+{% block scripts %}
+    {% endblock %}

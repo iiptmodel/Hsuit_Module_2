@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Edit Appointment{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('patient_detail', patient_id=appointment.patient_id) }}">&larr; Back to Patient Details</a>
+    <h1>Edit Appointment for {{ appointment.patient.name }}</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="appointment_date">Appointment Date and Time</label>
+            <input type="datetime-local" class="form-control" id="appointment_date" name="appointment_date" value="{{ appointment.appointment_date.strftime('%Y-%m-%dT%H:%M') }}" required>
+        </div>
+        <div class="form-group">
+            <label for="notes">Notes for Patient</label>
+            <textarea class="form-control" id="notes" name="notes" rows="3">{{ appointment.notes or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Appointment</button>
+    </form>
+{% endblock %}
